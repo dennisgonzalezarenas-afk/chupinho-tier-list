@@ -1,0 +1,4 @@
+// No persistent caching: keep rankings, images and data fresh.
+self.addEventListener('install',()=>self.skipWaiting());
+self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
+self.addEventListener('fetch',event=>{if(event.request.mode!=='navigate'||event.request.method!=='GET'||new URL(event.request.url).origin!==self.location.origin)return;event.respondWith(fetch(event.request).catch(()=>new Response('<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ChuPiNho Tier List</title><body style="background:#050913;color:#fff;font:18px system-ui;padding:24px"><h1>Sin conexión</h1><p>Conecta a Internet y vuelve a abrir la Tier List.</p><button onclick="location.reload()">Reintentar</button></body></html>',{headers:{'Content-Type':'text/html; charset=utf-8'},status:503})));});
